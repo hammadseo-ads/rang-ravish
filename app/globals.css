@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Rang Ravish brand theme (Tailwind v4 — CSS-first config)
+   Palette derived from the logo: pink watercolor + black ink on white.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand pinks */
+  --color-rose-50: #fdf4f8;
+  --color-rose-100: #fbe8f1;
+  --color-rose-200: #f8d3e4;
+  --color-rose-300: #f4b8ce;
+  --color-rose-400: #efa8c2;
+  --color-rose-500: #e88bae;
+  --color-rose-600: #d6749a;
+  --color-rose-700: #b95a7e;
+  --color-rose-800: #934760;
+  --color-rose-900: #6f3548;
+
+  /* Soft supporting pastels (product color stories) */
+  --color-sage-300: #cfe0c8;
+  --color-sage-500: #a7c79a;
+  --color-mist-300: #cfe0ec;
+  --color-mist-500: #9fc4dc;
+
+  /* Neutrals */
+  --color-blush: #fdf4f8;
+  --color-cream: #fffdfb;
+  --color-ink: #1a1614;
+  --color-ink-soft: #5b5350;
+
+  /* Fonts (wired to next/font CSS variables) */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-dancing), "Brush Script MT", cursive;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-soft: 1rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Script accent utility */
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Watercolor underline accent (echoes the logo brushstroke) */
+.brush-underline {
+  position: relative;
+  display: inline-block;
+}
+.brush-underline::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0.04em;
+  height: 0.42em;
+  background: linear-gradient(
+    90deg,
+    rgba(244, 184, 206, 0) 0%,
+    rgba(244, 184, 206, 0.85) 18%,
+    rgba(232, 139, 174, 0.9) 50%,
+    rgba(244, 184, 206, 0.85) 82%,
+    rgba(244, 184, 206, 0) 100%
+  );
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(0.5px);
+}
+
+/* Hide scrollbar for horizontal sliders */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Instagram embed — crop the IG chrome (profile header + like/caption bar),
+   keep just the media. Values tuned against the /embed/ layout. */
+.ig-clip {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1px 14px rgba(214, 116, 154, 0.12);
+}
+.ig-clip iframe {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0;
+  width: 100%;
+}
+/* Vertical reel card: render the iframe WIDER than the card so its (square)
+   media fills the tall window, cropping the sides — the header is cropped at
+   the top and the like/caption bar falls below the card. */
+.ig-clip--reel {
+  aspect-ratio: 9 / 16;
+}
+.ig-clip--reel iframe {
+  width: 188%;
+  height: 320%;
+  top: -58px;
+}
+/* Square post tile: media is ~square, so a square card crops header (top) and
+   pushes the like/caption bar just below the bottom edge. */
+.ig-clip--post {
+  aspect-ratio: 1 / 1;
+}
+.ig-clip--post iframe {
+  top: -58px;
+  height: calc(100% + 260px);
+}
+/* Corner "open on Instagram" button */
+.ig-clip__link {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-rose-700);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: background 0.2s;
+}
+.ig-clip__link:hover {
+  background: #fff;
+}
+
+/* Subtle entrance animation */
+@keyframes rr-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: rr-fade-up 0.6s ease both;
+}
