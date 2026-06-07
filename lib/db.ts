@@ -17,7 +17,12 @@ import type { NeonHttpDatabase } from "drizzle-orm/neon-http";
 
 type DB = NeonHttpDatabase<typeof schema>;
 
-const url = process.env.DATABASE_URL;
+// Accept whatever the Vercel Neon/Postgres integration injects.
+const url =
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.DATABASE_URL_UNPOOLED ||
+  process.env.POSTGRES_URL_NON_POOLING;
 if (!url) {
   throw new Error(
     "DATABASE_URL is not set. Add it to .env.local (see .env.example).",
